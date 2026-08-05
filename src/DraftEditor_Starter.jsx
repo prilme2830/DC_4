@@ -15,6 +15,9 @@ function DraftEditor_Starter() {
   // TODO 2
   useEffect(() => {
     console.log('Draft saved: ' , text);
+    return () => {
+      console.log("I am cleaning up");
+    }
   }, [text]);
 
   //TODO3
@@ -26,7 +29,7 @@ function DraftEditor_Starter() {
     <>
       <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)}/>
       <p>Character count: {text.length}</p>
-      
+
       <p>Render count: {renderCount.current}</p>
     </>
   );
