@@ -1,37 +1,50 @@
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
-function DraftEditor_Starter() {
-    
+export default function DraftEditor() {
   const [text, setText] = useState("");
-  const inputRef = useRef(0);
+  const inputRef = useRef(null);
   const renderCount = useRef(0);
+  const prevTextRef = useRef(""); // stretch challenge
 
-
-  // TODO 1
+ 
   useEffect(() => {
     inputRef.current.focus();
-    }, []);
- 
-  // TODO 2
+  }, []);
+
+  // TODO 2: 
   useEffect(() => {
-    console.log('Draft saved: ' , text);
+    console.log("Draft saved: " + text);
+
+   
+    return () => {
+      prevTextRef.current = text;
+    };
   }, [text]);
 
-  //TODO3
+  // TODO 3: 
   renderCount.current += 1;
-    console.log('Render count: ' , renderCount.current);//temporary to check render count
+  console.log("Render count: " + renderCount.current);
 
   return (
-    <>
-      <input ref={inputRef} value={text} onChange={(e) => setText(e.target.value)}/>
-      <p>Character count: {text.length}</p>
-      <p>Render count: {renderCount.current}</p>
-
+    <div>
+      <h2>Draft Editor</h2>
+      <input
+        ref={inputRef}
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="Start typing your draft..."
       
-    </>
+      />
+      <p>Character count: {text.length}</p>
+      <p>Previous text (stretch): "{prevTextRef.current}"</p>
+
+      {/* TODO 4: Display renderCount.current below this comment */}
+      <p>Render count: 0</p>
+    </div>
   );
 }
-export default DraftEditor_Starter
+
 
 //I thought it was error here but when i checked the console it was working fine.
 //The typing triggers a render for a text state it is not because incrementing the ref itself request an update.
