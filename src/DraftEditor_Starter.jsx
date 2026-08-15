@@ -1,49 +1,49 @@
-import { useState, useEffect, useRef } from "react";
+// import { useState, useEffect, useRef } from "react";
 
-export default function DraftEditor() {
-  const [text, setText] = useState("");
-  const inputRef = useRef(null);
-  const renderCount = useRef(0);
-  const prevTextRef = useRef(""); // stretch challenge
+// export default function DraftEditor() {
+//   const [text, setText] = useState("");
+//   const inputRef = useRef(null);
+//   const renderCount = useRef(0);
+//   const prevTextRef = useRef(""); // stretch challenge
 
  
-  useEffect(() => {
-    inputRef.current.focus();
-  }, []);
+//   useEffect(() => {
+//     inputRef.current.focus();
+//   }, []);
 
-  // TODO 2: 
-  useEffect(() => {
-    console.log("Draft saved: " + text);
+//   // TODO 2: 
+//   useEffect(() => {
+//     console.log("Draft saved: " + text);
 
    
-    return () => {
-      prevTextRef.current = text;
-    };
-  }, [text]);
+//     return () => {
+//       prevTextRef.current = text;
+//     };
+//   }, [text]);
 
-  // TODO 3: 
-  renderCount.current += 1;
-  console.log("Render count: " + renderCount.current);
+//   // TODO 3: 
+//   renderCount.current += 1;
+//   console.log("Render count: " + renderCount.current);
 
-  return (
-    <div>
-      <h2>Draft Editor</h2>
-      <input
-        ref={inputRef}
-        type="text"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder="Start typing your draft..."
+//   return (
+//     <div>
+//       <h2>Draft Editor</h2>
+//       <input
+//         ref={inputRef}
+//         type="text"
+//         value={text}
+//         onChange={(e) => setText(e.target.value)}
+//         placeholder="Start typing your draft..."
       
-      />
-      <p>Character count: {text.length}</p>
-      <p>Previous text (stretch): "{prevTextRef.current}"</p>
+//       />
+//       <p>Character count: {text.length}</p>
+//       <p>Previous text (stretch): "{prevTextRef.current}"</p>
 
-      {/* TODO 4: Display renderCount.current below this comment */}
-      <p>Render count: 0</p>
-    </div>
-  );
-}
+//       {/* TODO 4: Display renderCount.current below this comment */}
+//       <p>Render count: 0</p>
+//     </div>
+//   );
+// }
 
 
 //I thought it was error here but when i checked the console it was working fine.

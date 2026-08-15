@@ -1,19 +1,64 @@
-import HeadBanner from './HeadBanner.jsx'
-import Skills from './Skills.jsx'
 
+import {BrowserRouter, Routes ,Route,useNavigate} from 'react-router-dom';
+import { useState } from 'react';
+import Navbar from './Navbar.jsx'
+
+function Home() { 
+    return( 
+    <h1>Welcome to my MiniSite!!</h1>
+) 
+}
+function About() { 
+    return(
+         <p>Hello Love! Welcome to my simple React site. This site was created to practice React, React Router, and form handling. You can explore the Home, About, and Contact pages and try submitting a message through the contact form.
+</p>
+    )
+}
+function Contact() {
+
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (form.name == "" || form.email == "") {
+      setError("Error, Please input!");
+      return;
+    }
+    navigate("/thank-you");
+    console.log(form);
+  }
+  const [form, setForm] = useState({name: "", email: ""});
+
+  function handleChange(e) {
+    const {name,value} = e.target;
+    setForm ({...form, [name]: value,});
+    setError("");
+  }
+  return (
+    <form onSubmit={handleSubmit}>
+      <input name="name" value={form.name} onChange={handleChange} placeholder="Name"/>
+      <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="Email"/>
+      <p>{error}</p>
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+function ThankYou() {
+  return <h1>Thank you very much for submitting</h1>;
+}
 function App() {
- const name = "April Mae Ayta";
- const year = 3;
-
- return(
-    <div>
-        <h1>{name}</h1>
-        <p>{year}rd Year BSIT</p>
-        <p>Future Full-Stack Developer</p>
-        <hr></hr>
-        <HeadBanner />
-        <Skills />
-    </div>
- )
+return (
+   
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/thank-you" element={<ThankYou />} />
+      </Routes>
+    </BrowserRouter>
+)
 }
 export default App
