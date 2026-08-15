@@ -28,7 +28,7 @@ function Contact() {
     navigate("/thank-you");
     console.log(form);
   }
-  const [form, setForm] = useState({name: "", email: ""});
+  const [form, setForm] = useState({name: "", email: "", message: ""});
 
   function handleChange(e) {
     const {name,value} = e.target;
@@ -39,6 +39,7 @@ function Contact() {
     <form onSubmit={handleSubmit}>
       <input name="name" value={form.name} onChange={handleChange} placeholder="Name"/>
       <input name="email" type="email" value={form.email} onChange={handleChange} placeholder="Email"/>
+      <input name="message" type="message" value={form.message} onChange={handleChange} placeholder="Message"/>
       <p>{error}</p>
       <button type="submit">Submit</button>
     </form>
