@@ -32,6 +32,13 @@ function Register() {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
+   
+    console.log("Name:", name);
+    console.log("Email:", email);
+    console.log("Event:", event);
+    
+
+
       navigate("/confirmation");
     }
   };

@@ -38,25 +38,31 @@ function EventDetails() {
     );
   }
 
-  return (
-    <div>
-      <h1>{event.name}</h1>
+ return (
+  <div>
+    <h1>{event.name}</h1>
 
-    
-        <h2>Date:</h2> {event.date}
-   
+    <h2>Date:</h2>
+    {event.date}
 
-      
-        <h2>Location:</h2> {event.location}
-    
+    <h2>Location:</h2>
+    {event.location}
 
-      <br></br>
+    <br />
+    <br />
 
-      <Link to="/register">
-        Register for this Event
-      </Link>
-    </div>
-  );
+    <Link to="/register">
+      Register for this Event
+    </Link>
+
+    <br />
+    <br />
+
+    <Link to="/events">
+      Back to Events
+    </Link>
+  </div>
+);
 }
 
 export default EventDetails;
